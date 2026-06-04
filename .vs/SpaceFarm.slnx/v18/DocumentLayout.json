@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\GustavoPisanello\\source\\repos\\GS_C#\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{094A3086-1165-FBDC-D84B-EAD377C4B4A5}|GS_C#\\SpaceFarm.csproj|c:\\users\\gustavopisanello\\source\\repos\\gs_c#\\gs_c#\\application\\services\\monitorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{094A3086-1165-FBDC-D84B-EAD377C4B4A5}|GS_C#\\SpaceFarm.csproj|solutionrelative:gs_c#\\application\\services\\monitorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{094A3086-1165-FBDC-D84B-EAD377C4B4A5}|GS_C#\\SpaceFarm.csproj|c:\\users\\gustavopisanello\\source\\repos\\gs_c#\\gs_c#\\exceptions\\appexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{094A3086-1165-FBDC-D84B-EAD377C4B4A5}|GS_C#\\SpaceFarm.csproj|solutionrelative:gs_c#\\exceptions\\appexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{094A3086-1165-FBDC-D84B-EAD377C4B4A5}|GS_C#\\SpaceFarm.csproj|c:\\users\\gustavopisanello\\source\\repos\\gs_c#\\gs_c#\\exceptions\\globalexceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{094A3086-1165-FBDC-D84B-EAD377C4B4A5}|GS_C#\\SpaceFarm.csproj|solutionrelative:gs_c#\\exceptions\\globalexceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AppException.cs",
+              "DocumentMoniker": "C:\\Users\\GustavoPisanello\\source\\repos\\GS_C#\\GS_C#\\Exceptions\\AppException.cs",
+              "RelativeDocumentMoniker": "GS_C#\\Exceptions\\AppException.cs",
+              "ToolTip": "C:\\Users\\GustavoPisanello\\source\\repos\\GS_C#\\GS_C#\\Exceptions\\AppException.cs",
+              "RelativeToolTip": "GS_C#\\Exceptions\\AppException.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T19:39:21.645Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MonitorService.cs",
+              "DocumentMoniker": "C:\\Users\\GustavoPisanello\\source\\repos\\GS_C#\\GS_C#\\Application\\Services\\MonitorService.cs",
+              "RelativeDocumentMoniker": "GS_C#\\Application\\Services\\MonitorService.cs",
+              "ToolTip": "C:\\Users\\GustavoPisanello\\source\\repos\\GS_C#\\GS_C#\\Application\\Services\\MonitorService.cs",
+              "RelativeToolTip": "GS_C#\\Application\\Services\\MonitorService.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwB0AAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T19:38:04.447Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GlobalExceptionMiddleware.cs",
+              "DocumentMoniker": "C:\\Users\\GustavoPisanello\\source\\repos\\GS_C#\\GS_C#\\Exceptions\\GlobalExceptionMiddleware.cs",
+              "RelativeDocumentMoniker": "GS_C#\\Exceptions\\GlobalExceptionMiddleware.cs",
+              "ToolTip": "C:\\Users\\GustavoPisanello\\source\\repos\\GS_C#\\GS_C#\\Exceptions\\GlobalExceptionMiddleware.cs",
+              "RelativeToolTip": "GS_C#\\Exceptions\\GlobalExceptionMiddleware.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAgwEAAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T19:25:54.053Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

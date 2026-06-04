@@ -1,0 +1,6 @@
+@GS_C__HostAddress = http://localhost:5051
+
+GET {{GS_C__HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
