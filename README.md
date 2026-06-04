@@ -22,11 +22,9 @@ Satélites em órbita terrestre já são utilizados por agências como NASA e ES
 
 | Nome Completo | RM |
 |---|---|
-| Integrante 1 | RM000000 |
-| Integrante 2 | RM000000 |
-| Integrante 3 | RM000000 |
-| Integrante 4 | RM000000 |
-| Integrante 5 | RM000000 |
+| Giancarlo Cestarolli | RM555248 |
+| Gustavo Laur Pisanello| RM556603 |
+| Leonardo de Farias | RM555211 |
 
 ---
 
