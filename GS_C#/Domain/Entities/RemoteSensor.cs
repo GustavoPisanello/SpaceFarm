@@ -1,16 +1,18 @@
 ﻿using GS_C_.Domain.Enums;
+using System.Text.Json.Serialization;
 
 namespace GS_C_.Domain.Entities
 {
     public class RemoteSensor: SpaceEquipment
     {
-        public SensorType SensorType { get; private set; }
+        public SensorType SensorType { get; set; }
 
-        public double MinLimit { get; private set; }
+        public double MinLimit { get; set; }
 
-        public double MaxLimit { get; private set; }
+        public double MaxLimit { get; set; }
 
-        public int SatelliteId { get; private set; }
+        [JsonIgnore]
+        public int SatelliteId { get; set; }
 
         public RemoteSensor(string name, string registerCode, DateTime launchDate, SensorType sensorType, double minLimit, double maxLimit, int satelliteId) : base(name, registerCode, launchDate)
         {
@@ -25,7 +27,7 @@ namespace GS_C_.Domain.Entities
             return $"Sensor {Name} do tipo {SensorType}, range [{MinLimit} - {MaxLimit}].";
         }
 
-        public bool isOutOfBounds(double value)
+        public bool IsOutOfBounds(double value)
         {
             return value < MinLimit || value > MaxLimit;
         }

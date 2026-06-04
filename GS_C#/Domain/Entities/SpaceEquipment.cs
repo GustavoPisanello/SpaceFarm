@@ -2,14 +2,14 @@
 {
     public abstract class SpaceEquipment
     {
-        public int Id { get; protected set; }
-        public string Name { get; protected set; }
+        public int Id { get; private set; }
+        public string Name { get; set; }
 
-        public string RegisterCode { get; protected set; }
+        public string RegisterCode { get; set; }
 
-        public DateTime LaunchDate { get; protected set; }
+        public DateTime LaunchDate { get; set; }
 
-        public bool Active { get; protected set; }
+        public bool Active { get; set; }
 
         protected SpaceEquipment(string name, string registerCode, DateTime launchDate)
         {

@@ -23,6 +23,6 @@
             generatedAlert = false;
         }
 
-        public void triggerAlert() => generatedAlert = true;
+        public void TriggerAlert() => generatedAlert = true;
     }
 }

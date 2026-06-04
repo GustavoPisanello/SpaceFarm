@@ -12,7 +12,7 @@ using Oracle.EntityFrameworkCore.Metadata;
 namespace GS_C_.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260604160111_InitialCreate")]
+    [Migration("20260604205044_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
