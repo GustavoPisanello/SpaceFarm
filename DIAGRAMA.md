@@ -3,32 +3,38 @@
 ## Diagrama de Classes
 
 ```
-                        «abstract»
-                       SpaceEquipment
-                  ────────────────────────────
-                  Id, Name, RegisterCode
-                  LaunchDate, Active: int
-                  GetDescription() «abstract»
-                  CalculateAgeInDays()
-                  Activate() / Deactivate()
-                       ▲               ▲
-              herança  │               │  herança
-                       │               │
-                  Satellite        RemoteSensor
-                  ─────────────    ────────────────────
-                  OrbitType        SensorType
-                  AltitudeKm       MinLimit, MaxLimit
-                  Sensors []       SatelliteId
-                  AddSensor()      IsOutOfBounds(double)
-                       │ 1..*              │ 1..*
-                       ▼                  ▼
-Farm ────────1..*────▶ SensorReading ────────1..*────▶ Alert
-──────────────────     ──────────────────              ──────────────────
-Name                   FarmId: int                     ReadingId: int
-Owner                  SensorId: int                   Message: string
-AreaHectares           Value: double                   CreatedAt: DateTime
-Location               Timestamp: DateTime             Resolved: int
-RegistrationDate       GeneratedAlert: int
+                  «abstract»
+                 SpaceEquipment
+            ────────────────────────────
+            Id: int
+            Name: string
+            RegisterCode: string
+            LaunchDate: DateTime
+            Active: bool
+            GetDescription(): string 
+            CalculateAgeInDays(): DateTime
+            Activate(): void
+            Deactivate(): void
+              ▲                      ▲
+     herança  │                      │  herança
+              │        1..*          │
+  Satellite         ────────▶   RemoteSensor
+  ─────────────                  ────────────────────
+  OrbitType: enum                SensorType: enum
+  AltitudeKm: double             MinLimit: double
+  Sensors: List<RemoteSensor>    MaxLimit: double
+  AddSensor(sensor):void         SatelliteId: int
+                                 IsOutOfBounds(double): bool
+                                     │ 1..*
+                                     ▼
+Farm ────────1..*─────────▶   SensorReading ────────1..*────▶ Alert
+──────────────────             ──────────────────              ──────────────────
+Name: string                   FarmId: int                     ReadingId: int
+Owner: string                  SensorId: int                   Message: string
+AreaHectares: double           Value: double                   CreatedAt: DateTime
+Location: string               Timestamp: DateTime             isResolved: int
+RegistrationDate: DateTime     GeneratedAlert: int             Resolve(): void
+                               TriggerAlert(): void
 ```
 
 ---
