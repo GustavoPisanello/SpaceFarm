@@ -3,39 +3,32 @@
 ## Diagrama de Classes
 
 ```
-«abstract»
-EquipamentoEspacial
-─────────────────────────────────
-+ Id: int
-+ Nome: string
-+ CodigoRegistro: string
-+ DataLancamento: DateTime
-+ Ativo: int
-─────────────────────────────────
-+ ObterDescricao(): string  «abstract»
-+ CalcularIdadeEmDias(): int
-+ Ativar() / Desativar()
-        ▲                   ▲
-        │ herança            │ herança
-        │                   │
-   Satelite           SensorRemoto
-   ──────────────     ────────────────────
-   TipoOrbita         TipoSensor
-   AltitudeKm         LimiteMinimo
-   Sensores []        LimiteMaximo
-                      SateliteId
-        │ 1..*
-        ▼
-   SensorRemoto
-
-
-Fazenda  ──────1..*──────▶  LeituraSensor  ──────1..*──────▶  Alerta
-──────────────────          ──────────────────                 ──────────────────
-Nome                        FazendaId                          LeituraId
-Proprietario                SensorId                           Mensagem
-AreaHectares                Valor: double                      CriadoEm: DateTime
-Localizacao                 Timestamp: DateTime                Resolvido: int
-DataCadastro                GerouAlerta: int
+                        «abstract»
+                       SpaceEquipment
+                  ────────────────────────────
+                  Id, Name, RegisterCode
+                  LaunchDate, Active: int
+                  GetDescription() «abstract»
+                  CalculateAgeInDays()
+                  Activate() / Deactivate()
+                       ▲               ▲
+              herança  │               │  herança
+                       │               │
+                  Satellite        RemoteSensor
+                  ─────────────    ────────────────────
+                  OrbitType        SensorType
+                  AltitudeKm       MinLimit, MaxLimit
+                  Sensors []       SatelliteId
+                  AddSensor()      IsOutOfBounds(double)
+                       │ 1..*              │ 1..*
+                       ▼                  ▼
+Farm ────────1..*────▶ SensorReading ────────1..*────▶ Alert
+──────────────────     ──────────────────              ──────────────────
+Name                   FarmId: int                     ReadingId: int
+Owner                  SensorId: int                   Message: string
+AreaHectares           Value: double                   CreatedAt: DateTime
+Location               Timestamp: DateTime             Resolved: int
+RegistrationDate       GeneratedAlert: int
 ```
 
 ---
@@ -46,23 +39,24 @@ DataCadastro                GerouAlerta: int
 Cliente HTTP
      │
      ▼
-MonitoramentoController
-POST /api/monitoramento/leitura
+MonitoringController
+POST /api/monitoring/reading
      │
      ▼
-MonitoramentoService.RegistrarLeituraAsync()
+MonitorService.RegisterReadingAsync()
      │
-     ├─── Cria LeituraSensor (Timestamp = UtcNow)
+     ├── Valida FarmId e SensorId
      │
-     ├─── Verifica se valor está fora do limite (SensorRemoto)
-     │         ├── SIM → cria Alerta + MarcarComoAlerta()
-     │         └── NÃO → salva leitura normalmente
+     ├── Cria SensorReading (Timestamp = UtcNow)
+     │
+     ├── Salva leitura no banco (gera Id)
+     │
+     ├── Verifica IsOutOfBounds(value)
+     │         ├── SIM → cria Alert + MarkAsAlert()
+     │         └── NÃO → encerra normalmente
      │
      ▼
-LeituraRepository.AdicionarAsync()
-     │
-     ▼
-Oracle Database (TB_LEITURA / TB_ALERTA)
+Oracle Database (TB_READING / TB_ALERT)
 ```
 
 ---
@@ -80,3 +74,16 @@ Oracle Database (TB_LEITURA / TB_ALERTA)
 │    Infrastructure (Repositories + DB)   │  ← acesso ao Oracle via EF Core
 └─────────────────────────────────────────┘
 ```
+
+---
+
+## Relações entre Entidades
+
+| Relação | Tipo | Descrição |
+|---|---|---|
+| SpaceEquipment → Satellite | Herança | Satellite herda os campos base |
+| SpaceEquipment → RemoteSensor | Herança | RemoteSensor herda os campos base |
+| Satellite → RemoteSensor | 1 para N | Um satélite tem vários sensores |
+| Farm → SensorReading | 1 para N | Uma fazenda tem várias leituras |
+| RemoteSensor → SensorReading | 1 para N | Um sensor gera várias leituras |
+| SensorReading → Alert | 1 para N | Uma leitura pode gerar vários alertas |
