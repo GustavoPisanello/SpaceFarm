@@ -25,9 +25,11 @@
   Sensors: List<RemoteSensor>    MaxLimit: double
   AddSensor(sensor):void         SatelliteId: int
                                  IsOutOfBounds(double): bool
-                                     │ 1..*
-                                     ▼
-Farm ────────1..*─────────▶   SensorReading ────────1..*────▶ Alert
+                                     │ 
+                                     │  1..*
+                                     │
+              1..*                   ▼              1..*
+Farm ─────────────────────▶   SensorReading ────────────────▶ Alert
 ──────────────────             ──────────────────              ──────────────────
 Name: string                   FarmId: int                     ReadingId: int
 Owner: string                  SensorId: int                   Message: string
