@@ -71,7 +71,7 @@ SpaceFarm.API/
 **1. Clone o repositório**
 ```bash
 git clone https://github.com/seu-usuario/spacefarm-api.git
-cd spacefarm-api/SpaceFarm.API
+cd GS_C#/GS_C#
 ```
 
 **2. Configure a connection string**
