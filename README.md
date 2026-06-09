@@ -131,7 +131,3 @@ Abra no navegador: `https://localhost:{porta}/swagger`
 Veja o arquivo [`DIAGRAMA.md`](./DIAGRAMA.md) no repositório para o diagrama de classes e o fluxo da aplicação.
 
 ---
-
-## 📸 Evidências de Execução
-
-> Adicione aqui prints do Swagger com os endpoints sendo chamados, ou um link para o vídeo de demonstração.
